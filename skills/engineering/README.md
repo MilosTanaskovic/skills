@@ -4,7 +4,7 @@ Skills for planning, building, testing, reviewing and shipping code. See [AGENTS
 
 ## User-invoked
 
-_None yet._
+- **[setup-swelix](setup-swelix/SKILL.md)**: Detect the repo's tracker, docs location and quality checks, confirm them, and record them in `docs/swelix.md`. Run once per repo.
 
 ## Model-invoked
 
