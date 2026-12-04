@@ -1,0 +1,23 @@
+{
+  "name": "swelix-skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SWELIX AI Skills: agent skills for AI-driven engineers and designers.",
+  "author": "Milos Tanaskovic (https://swelix.dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MilosTanaskovic/skills"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "test": "node --test scripts/validate-skills.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

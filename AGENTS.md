@@ -13,6 +13,7 @@ skills/
   in-progress/   drafts: public for feedback, never shipped in a release
 docs/
   authoring/     the skill template
+scripts/         validate-skills.mjs: checks every rule here that a script can check
 ```
 
 Each skill is a folder named after the skill, containing `SKILL.md` and optional `references/`, `assets/` and `scripts/` folders.
@@ -32,7 +33,7 @@ Start every new skill from [docs/authoring/SKILL.template.md](docs/authoring/SKI
 | `disable-model-invocation` | `true` on every user-invoked skill. Omit it on model-invoked skills. |
 | `argument-hint` | Optional, user-invoked skills only. A short hint shown after the slash command, such as `[issue or spec link]`. |
 
-`disable-model-invocation` and `argument-hint` are client extensions that GitHub Copilot and Claude Code document. The strict reference validator (`agentskills validate`) reports them as unexpected fields, so this repo treats those two, and only those two, as allowed additions to the spec. Add any other field only with a reason recorded in the pull request; client-specific fields such as `context`, `allowed-tools` and `user-invocable` behave differently across agents.
+`disable-model-invocation` and `argument-hint` are client extensions that GitHub Copilot and Claude Code document. The strict reference validator (`agentskills validate`) reports them as unexpected fields, so this repo treats those two, and only those two, as allowed additions to the spec. Add any other field only with a reason recorded in the pull request, and add it to `ALLOWED_FIELDS` in `scripts/validate-skills.mjs` in the same change; client-specific fields such as `context`, `allowed-tools` and `user-invocable` behave differently across agents.
 
 ### Body
 
@@ -79,6 +80,6 @@ Write like a senior engineer explaining a practice to a capable peer: practical,
 ## Adding or changing a skill
 
 1. Create or edit `skills/<bucket>/<skill-name>/SKILL.md` from the template.
-2. Check the frontmatter against the table above and confirm the folder name equals `name`. To check with the reference validator, run `pip install skills-ref` once, then `agentskills validate skills/<bucket>/<skill-name>`; the only acceptable errors are the two allowed extension fields.
+2. Run `npm install` once, then `npm run validate`. It checks frontmatter, folder names, reserved names, `## Boundaries`, bucket `README.md` entries, local links and stray `SKILL.md` files, and CI runs it on every push and pull request. Rules it cannot check, such as voice and standalone behavior, are yours to review. For a second opinion from the spec's reference validator, run `pip install skills-ref` once, then `agentskills validate skills/<bucket>/<skill-name>`; the only acceptable errors are the two allowed extension fields.
 3. Add or update the skill's entry in its bucket `README.md` under the right invocation group.
 4. Confirm the skill works without any other SWELIX skill installed and lists its boundaries.
