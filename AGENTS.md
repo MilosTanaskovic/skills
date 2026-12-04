@@ -13,6 +13,7 @@ skills/
   in-progress/   drafts: public for feedback, never shipped in a release
 docs/
   authoring/     the skill template
+  resources.md   the specs, client docs and inspiration this repo builds on
 scripts/         validate-skills.mjs: checks every rule here that a script can check
 ```
 
@@ -58,7 +59,7 @@ Choose names that do not collide with commands agents already ship, such as `/re
 People install a subset of skills, so every skill must work on its own.
 
 - When a skill benefits from another skill, name it and say what it adds, then give a short inline fallback for when it is not installed. Example: "Load `test-first` if available. Otherwise write one failing test through the public interface, make it pass, then repeat."
-- Setup is optional. When a project configuration written by `/setup-swelix` exists, read it. When it is missing, detect what you need from the repo and ask the person for anything you cannot detect.
+- Setup is optional. When `docs/swelix.md`, the project configuration written by `/setup-swelix`, exists in the target repo, read it and follow it. When it is missing, detect what you need from the repo and ask the person for anything you cannot detect.
 - Report missing context plainly. A review with no spec says so instead of implying the change matches its intent.
 
 ## Approval boundaries
